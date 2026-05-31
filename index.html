@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juan Esteban Toro Montes | Economist & Financial Risk Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dim: #8A6E2F;
+    --dark: #0A0A0A;
+    --dark-2: #111111;
+    --dark-3: #1A1A1A;
+    --dark-4: #222222;
+    --mid: #2E2E2E;
+    --text: #E8E8E6;
+    --text-muted: #888880;
+    --text-dim: #555550;
+    --border: rgba(201,168,76,0.15);
+    --border-subtle: rgba(255,255,255,0.05);
+    --ff-serif: 'Cormorant Garamond', Georgia, serif;
+    --ff-sans: 'Outfit', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: var(--ff-sans);
+    font-weight: 300;
+    line-height: 1.7;
+    cursor: default;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .nav-logo {
+    font-family: var(--ff-serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--ff-serif);
+    font-size: 20vw;
+    font-weight: 300;
+    color: rgba(201,168,76,0.03);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: var(--ff-serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--dark);
+    text-decoration: none;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    transform: translateY(-2px);
+  }
+
+  /* HERO RIGHT — stats */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .stat-box {
+    background: var(--dark-2);
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border-subtle);
+    transition: background 0.3s;
+  }
+
+  .stat-box:hover { background: var(--dark-3); }
+
+  .stat-number {
+    font-family: var(--ff-serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-number {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.15em;
+  }
+
+  h2 {
+    font-family: var(--ff-serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+  }
+
+  .about-text p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .skills-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border-subtle);
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--dark-2);
+    border: 1px solid var(--border-subtle);
+    transition: background 0.3s;
+  }
+
+  .skill-row:hover { background: var(--dark-3); }
+
+  .skill-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  .skill-items {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--dark-2); max-width: none; padding: 7rem 0; }
+  #experience > .inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  .exp-card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--border-subtle);
+    transition: all 0.3s;
+  }
+
+  .exp-card:last-child { border-bottom: 1px solid var(--border-subtle); }
+
+  .exp-meta {
+    padding-top: 0.2rem;
+  }
+
+  .exp-org {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .exp-period {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .exp-role {
+    font-family: var(--ff-serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .exp-dept {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-family: var(--ff-mono);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border-subtle);
+  }
+
+  .project-card {
+    background: var(--dark-2);
+    padding: 2.5rem;
+    border: 1px solid var(--border-subtle);
+    transition: background 0.35s;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-card:hover { background: var(--dark-3); }
+
+  .project-card:hover .project-arrow { transform: translate(4px, -4px); }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .project-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+  }
+
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    transition: transform 0.3s;
+  }
+
+  .project-title {
+    font-family: var(--ff-serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    flex: 1;
+  }
+
+  .project-stack {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stack-pill {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    background: var(--mid);
+    padding: 0.2rem 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .project-card.coming-soon {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .project-card.coming-soon:hover { background: var(--dark-2); }
+
+  /* CONTACT */
+  #contact { background: var(--dark-3); max-width: none; padding: 7rem 0; }
+  #contact > .inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-text {
+    font-family: var(--ff-serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .contact-text em { color: var(--gold); font-style: normal; }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border-subtle);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--dark-2);
+    text-decoration: none;
+    transition: background 0.3s;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .contact-item:hover { background: var(--dark-4); }
+
+  .contact-icon {
+    font-size: 1.1rem;
+    color: var(--gold-dim);
+    width: 1.5rem;
+    text-align: center;
+  }
+
+  .contact-detail {
+    flex: 1;
+  }
+
+  .contact-label {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--dark);
+  }
+
+  .footer-name {
+    font-family: var(--ff-serif);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  .footer-copy {
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* DIVIDER LINE */
+  .gold-line {
+    width: 3rem;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.8s ease both; }
+  h1             { animation: fadeUp 0.8s 0.15s ease both; }
+  .hero-subtitle { animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-ctas     { animation: fadeUp 0.8s 0.45s ease both; }
+  .hero-stats    { animation: fadeUp 0.8s 0.6s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+    section { padding: 5rem 1.5rem; }
+    #experience > .inner, #contact > .inner { padding: 0 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-card { grid-template-columns: 1fr; gap: 1rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">JETM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg-text" aria-hidden="true">ECONOMIST</div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Bogotá, Colombia</div>
+      <h1>Juan Esteban<br><em>Toro Montes</em></h1>
+      <p class="hero-subtitle">
+        Economist specializing in financial risk, macro-financial analysis, and quantitative data science.
+        Former researcher at <strong>Banco de la República de Colombia</strong>.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats" role="list">
+      <div class="stat-box" role="listitem">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Countries covered<br>in EWS research</div>
+      </div>
+      <div class="stat-box" role="listitem">
+        <div class="stat-number">4+</div>
+        <div class="stat-label">Official institutional<br>reports co-authored</div>
+      </div>
+      <div class="stat-box" role="listitem">
+        <div class="stat-number">~1wk</div>
+        <div class="stat-label">Process reduced<br>to minutes</div>
+      </div>
+      <div class="stat-box" role="listitem">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Research projects<br>on GitHub</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-number">01</span>
+    <h2>About <em>me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm an economist with a quantitative focus, specializing in <strong>financial risk analysis, systemic stability, and applied data science</strong>. I hold a degree in Economics from Universidad Militar Nueva Granada, with hands-on research experience at Colombia's central bank.
+      </p>
+      <p>
+        During my internship at the <strong>Banco de la República</strong>, I built Python automation tools, contributed to macro-financial databases used in official reports, and co-authored publications submitted directly to the Board of Directors — including the Financial Stability Report (REF).
+      </p>
+      <p>
+        I'm passionate about the intersection of <strong>economic theory, quantitative methods, and real-world decision-making</strong>. I'm currently seeking remote or hybrid roles in financial risk, economic research, or quantitative analysis — nationally or internationally.
+      </p>
+    </div>
+    <div>
+      <div class="gold-line"></div>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-tag">Languages</span>
+          <span class="skill-items">Python · R · SQL</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-tag">Tools</span>
+          <span class="skill-items">Power BI · Excel (Advanced) · Spyder · Jupyter · Visual Studio Code · Google Colab</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-tag">Methods</span>
+          <span class="skill-items">Time Series · Econometrics · Local Projections · EWS</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-tag">APIs</span>
+          <span class="skill-items">World Bank · IMF · OpenAI GPT · Google Gemini</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-tag">Domains</span>
+          <span class="skill-items">Financial Stability · Systemic Risk · Credit Risk · Macroprudential Policy</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-tag">Languages</span>
+          <span class="skill-items">Spanish (native) · English (B2 Upper-Intermediate)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2>Work <em>Experience</em></h2>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-org">Banco de la República</div>
+        <div class="exp-period">Jul 2025 — Dec 2025</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Intern</div>
+        <div class="exp-dept">Financial Stability Department · Systemic Risk Monitoring</div>
+        <ul class="exp-bullets">
+          <li>Built a Python system to automate the Currency Funding Gap (BFM) calculation, processing large volumes of macro-financial databases — balance sheets and income statements of Colombian banks and foreign subsidiaries — reducing validation time from approximately one week to minutes.</li>
+          <li>Processed and structured macro-financial databases for the Systemic Risk Indicator (IRS), using CAMELS/CREWS methodology.</li>
+          <li>Co-authored the Financial Stability Report (REF, H2 2025), REF Update (Sep 2025), a special report on Central America's financial stability, and two reports on Colombian banks' external debt (Jun & Sep 2025).</li>
+          <li>Prepared technical inputs for the Monthly Liquidity Risk Report (IMRL) and surveys directed to the Board of Directors.</li>
+          <li>Calculated and analyzed key financial indicators — solvency, liquidity, ICM, real CDAT growth, ROA — for quarterly stability updates.</li>
+          <li>Optimized visualization of external debt networks, improving representation of debtor-creditor relationships across the financial system.</li>
+          <li>Integrated international regulatory literature (NSFR) into macroprudential analysis frameworks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-meta">
+        <div class="exp-org">Universidad Militar<br>Nueva Granada</div>
+        <div class="exp-period">2021 — Jun 2026</div>
+      </div>
+      <div>
+        <div class="exp-role">B.Sc. Economics</div>
+        <div class="exp-dept">2026 · Bogotá, Colombia</div>
+        <ul class="exp-bullets">
+          <li>Coursework in econometrics, macroeconomics, financial markets, statistics, and economic policy.</li>
+          <li>Applied quantitative methods to macro-financial research during studies, combining academic training with institutional practice at Banco de la República.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-number">03</span>
+    <h2>Research <em>Projects</em></h2>
+  </div>
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://github.com/juanestoromontes-econodata/analisis-macro-financiero-colombia" target="_blank" rel="noopener">
+      <div class="project-header">
+        <span class="project-tag">Published · Python</span>
+        <span class="project-arrow">↗</span>
+      </div>
+      <div class="project-title">Macro-Financial Analysis of Colombia</div>
+      <p class="project-desc">
+        Econometric study of the relationship between interbank interest rates (IBR) and credit growth in Colombia, using time series techniques with lag structures. Integrates LLM APIs (OpenAI GPT, Google Gemini) for automated data interpretation and reporting.
+      </p>
+      <div class="project-stack">
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">Time Series</span>
+        <span class="stack-pill">GPT API</span>
+        <span class="stack-pill">Gemini API</span>
+        <span class="stack-pill">Banrep Data</span>
+      </div>
+    </a>
+
+    <div class="project-card coming-soon">
+      <div class="project-header">
+        <span class="project-tag">Upcoming · R + Python</span>
+        <span class="project-arrow" style="opacity:0.3">↗</span>
+      </div>
+      <div class="project-title">Early Warning System for Financial Crises — Latin America</div>
+      <p class="project-desc">
+        Research applying Jordà (2005) local projection methodology to identify credit boom indicators as predictors of financial crises across 6 Latin American countries. Data sourced from World Bank and IMF APIs. Python version in development.
+      </p>
+      <div class="project-stack">
+        <span class="stack-pill">R</span>
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">Local Projections</span>
+        <span class="stack-pill">World Bank API</span>
+        <span class="stack-pill">IMF API</span>
+        <span class="stack-pill">6 Countries</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2>Get in <em>Touch</em></h2>
+    </div>
+    <div class="contact-layout">
+      <p class="contact-text">
+        Open to roles in <em>financial risk</em>, economic research, and quantitative analysis —
+        remote, hybrid, or international opportunities.
+      </p>
+      <div class="contact-links">
+        <a class="contact-item" href="mailto:jestebantmontes@gmail.com">
+          <span class="contact-icon">✉</span>
+          <div class="contact-detail">
+            <span class="contact-label">Primary Email</span>
+            <span class="contact-value">jestebantmontes@gmail.com</span>
+          </div>
+        </a>
+        <a class="contact-item" href="mailto:est.juane.toro@unimilitar.edu.co">
+          <span class="contact-icon">✉</span>
+          <div class="contact-detail">
+            <span class="contact-label">Academic Email</span>
+            <span class="contact-value">est.juane.toro@unimilitar.edu.co</span>
+          </div>
+        </a>
+        <a class="contact-item" href="https://github.com/juanestoromontes-econodata" target="_blank" rel="noopener">
+          <span class="contact-icon">⌥</span>
+          <div class="contact-detail">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">juanestoromontes-econodata</span>
+          </div>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/" target="_blank" rel="noopener">
+          <span class="contact-icon">in</span>
+          <div class="contact-detail">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">Juan Esteban Toro Montes</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Juan Esteban Toro Montes</span>
+  <span class="footer-copy">Economist · Financial Risk · Data Science · Bogotá, Colombia</span>
+</footer>
+
+</body>
+</html>
